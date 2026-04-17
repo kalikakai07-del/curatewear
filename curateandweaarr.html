@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curate and Wear — Discover Your Authentic Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Caveat:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fuchsia: #FF00A8;
+            --hot-pink: #FF6EC7;
+            --yellow: #FFE84D;
+            --mint: #B8F0D8;
+            --lavender: #E0B8FF;
+            --black: #1a1a1a;
+            --white: #fffef8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Candy Stripe Background */
+        .candy-stripe {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--white) 0px,
+                var(--white) 20px,
+                var(--hot-pink) 20px,
+                var(--hot-pink) 25px,
+                var(--white) 25px,
+                var(--white) 45px,
+                var(--yellow) 45px,
+                var(--yellow) 50px,
+                var(--white) 50px,
+                var(--white) 70px,
+                var(--mint) 70px,
+                var(--mint) 75px,
+                var(--white) 75px,
+                var(--white) 95px,
+                var(--lavender) 95px,
+                var(--lavender) 100px
+            );
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Boogaloo', cursive;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Card Styles */
+        .zine-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 8px 8px 0 var(--black);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .zine-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 11px 11px 0 var(--black);
+        }
+
+        /* Pill Tags */
+        .pill-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 2px solid var(--black);
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            margin: 5px;
+        }
+
+        /* Floating Decorations */
+        .floating-symbols {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .wobble {
+            animation: wobble 2s ease-in-out infinite;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button Styles */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--black);
+            background: var(--yellow);
+            border: 3px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--black);
+            background: var(--mint);
+        }
+
+        /* ===== SECTION 1: HERO ===== */
+        #hero {
+            min-height: 100vh;
+            position: relative;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            color: var(--fuchsia);
+            text-shadow: 5px 5px 0 var(--black);
+            -webkit-text-stroke: 2px var(--black);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            background: var(--lavender);
+            padding: 20px 30px;
+            border: 3px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            display: inline-block;
+            transform: rotate(-2deg);
+            margin: 30px 0;
+        }
+
+        .hero-tagline p {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--black);
+        }
+
+        /* Floating decorations in hero */
+        #hero .star1 { top: 10%; left: 10%; color: var(--yellow); animation-delay: 0s; }
+        #hero .flower1 { top: 20%; right: 15%; color: var(--hot-pink); animation-delay: 0.5s; }
+        #hero .heart1 { bottom: 30%; left: 5%; color: var(--fuchsia); animation-delay: 1s; }
+        #hero .sparkle1 { top: 40%; right: 8%; color: var(--mint); animation-delay: 1.5s; }
+        #hero .star2 { bottom: 20%; right: 20%; color: var(--lavender); animation-delay: 0.3s; }
+        #hero .flower2 { top: 60%; left: 15%; color: var(--yellow); animation-delay: 0.8s; }
+
+        /* Collage Strip */
+        .collage-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 60px;
+            padding: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .collage-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border: 3px solid var(--black);
+            box-shadow: 5px 5px 0 var(--black);
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .collage-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .collage-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--yellow);
+            padding: 8px;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            text-align: center;
+            border-top: 2px solid var(--black);
+        }
+
+        .collage-item:nth-child(1) { transform: rotate(-3deg); }
+        .collage-item:nth-child(2) { transform: rotate(2deg) translateY(20px); }
+        .collage-item:nth-child(3) { transform: rotate(-1deg); }
+        .collage-item:nth-child(4) { transform: rotate(3deg) translateY(15px); }
+        .collage-item:nth-child(5) { transform: rotate(-2deg); }
+
+        /* ===== SECTION 2: QUIZ ===== */
+        #quiz {
+            padding: 80px 20px;
+            background: var(--mint);
+            position: relative;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-align: center;
+            color: var(--fuchsia);
+            text-shadow: 4px 4px 0 var(--black);
+            -webkit-text-stroke: 2px var(--black);
+            margin-bottom: 10px;
+        }
+
+        .quiz-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--black);
+            margin-bottom: 30px;
+        }
+
+        /* Section Label */
+        .section-label {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--fuchsia);
+            border: 2px solid var(--black);
+            box-shadow: 3px 3px 0 var(--black);
+            display: inline-block;
+            padding: 4px 16px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-progress {
+            background: var(--white);
+            border: 3px solid var(--black);
+            height: 30px;
+            margin-bottom: 30px;
+            box-shadow: 4px 4px 0 var(--black);
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--fuchsia), var(--hot-pink));
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .question-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 8px 8px 0 var(--black);
+            padding: 30px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-number {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.2rem;
+            color: var(--hot-pink);
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-btn {
+            padding: 15px 20px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1rem;
+            text-align: left;
+            background: var(--white);
+            border: 2px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .answer-btn:hover {
+            background: var(--lavender);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .answer-btn.selected {
+            background: var(--yellow);
+            transform: translate(-2px, -2px);
+        }
+
+        /* Quiz Results */
+        #quiz-results {
+            display: none;
+            text-align: center;
+        }
+
+        #quiz-results.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .result-style-name {
+            font-family: 'Boogaloo', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--fuchsia);
+            text-shadow: 3px 3px 0 var(--black);
+            margin-bottom: 20px;
+        }
+
+        .result-description {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .percentage-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .percentage-item {
+            background: var(--lavender);
+            border: 2px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+            padding: 15px 20px;
+            min-width: 150px;
+        }
+
+        .percentage-item.dominant {
+            background: var(--yellow);
+        }
+
+        .percentage-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+        }
+
+        .percentage-value {
+            font-family: 'Boogaloo', cursive;
+            font-size: 2rem;
+            color: var(--fuchsia);
+        }
+
+        .result-message {
+            background: var(--hot-pink);
+            padding: 20px;
+            border: 2px solid var(--black);
+            margin-top: 20px;
+            transform: rotate(-1deg);
+        }
+
+        .result-message p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.2rem;
+            background: var(--hot-pink);
+            color: var(--white);
+            border: 2px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== SECTION 3: STYLE CATEGORIES ===== */
+        .style-section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        #office-couture { background: linear-gradient(135deg, #fff 0%, var(--lavender) 100%); }
+        #urban-wear { background: linear-gradient(135deg, #fff 0%, var(--mint) 100%); }
+        #whimsical { background: linear-gradient(135deg, #fff 0%, var(--hot-pink) 30%, var(--yellow) 100%); }
+
+        .style-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 50px;
+        }
+
+        .style-name {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            color: var(--fuchsia);
+            text-shadow: 4px 4px 0 var(--black);
+            -webkit-text-stroke: 2px var(--black);
+            margin-bottom: 20px;
+        }
+
+        .style-description {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .style-relevance {
+            background: var(--yellow);
+            padding: 20px;
+            border: 3px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            transform: rotate(-1deg);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .style-relevance h4 {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--fuchsia);
+        }
+
+        .style-relevance p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border: 3px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:nth-child(1) { transform: rotate(-2deg); }
+        .gallery-item:nth-child(2) { transform: rotate(1deg); }
+        .gallery-item:nth-child(3) { transform: rotate(-1deg); }
+        .gallery-item:nth-child(4) { transform: rotate(2deg); }
+        .gallery-item:nth-child(5) { transform: rotate(-1.5deg); }
+        .gallery-item:nth-child(6) { transform: rotate(1.5deg); }
+
+        /* Brand Recommendations */
+        .brands-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .brands-title {
+            font-family: 'Boogaloo', cursive;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--black);
+        }
+
+        .brands-category {
+            margin-bottom: 40px;
+        }
+
+        .brands-category h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+        }
+
+        .primary-brands h4 {
+            background: var(--fuchsia);
+            color: var(--white);
+        }
+
+        .alternative-brands h4 {
+            background: var(--lavender);
+            color: var(--black);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .brand-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .brand-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--black);
+            background: var(--mint);
+        }
+
+        .brand-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--black);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-logo-text {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.5rem;
+            color: var(--fuchsia);
+        }
+
+        .brand-info h5 {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .brand-info p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .visit-link {
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            color: var(--fuchsia);
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        /* ===== SECTION 4: TIPS & TRICKS ===== */
+        #tips {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .tips-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-align: center;
+            color: var(--fuchsia);
+            text-shadow: 4px 4px 0 var(--black);
+            -webkit-text-stroke: 2px var(--black);
+            margin-bottom: 50px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 8px 8px 0 var(--black);
+            padding: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--black);
+        }
+
+        .tip-card:nth-child(1) { transform: rotate(-1deg); }
+        .tip-card:nth-child(2) { transform: rotate(1deg); }
+        .tip-card:nth-child(3) { transform: rotate(-0.5deg); }
+        .tip-card:nth-child(4) { transform: rotate(0.5deg); }
+
+        .tip-card:nth-child(1):hover { transform: rotate(-1deg) translate(-4px, -4px); }
+        .tip-card:nth-child(2):hover { transform: rotate(1deg) translate(-4px, -4px); }
+        .tip-card:nth-child(3):hover { transform: rotate(-0.5deg) translate(-4px, -4px); }
+        .tip-card:nth-child(4):hover { transform: rotate(0.5deg) translate(-4px, -4px); }
+
+        .tip-number {
+            font-family: 'Boogaloo', cursive;
+            font-size: 4rem;
+            color: var(--hot-pink);
+            text-shadow: 3px 3px 0 var(--black);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .tip-title {
+            font-family: 'Boogaloo', cursive;
+            font-size: 1.5rem;
+            color: var(--fuchsia);
+            margin-bottom: 15px;
+        }
+
+        .tip-content {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .tip-card:nth-child(1) .tip-number { color: var(--fuchsia); }
+        .tip-card:nth-child(2) .tip-number { color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
+        .tip-card:nth-child(3) .tip-number { color: var(--mint); text-shadow: 3px 3px 0 var(--black); }
+        .tip-card:nth-child(4) .tip-number { color: var(--lavender); text-shadow: 3px 3px 0 var(--black); }
+
+        /* Footer */
+        footer {
+            background: var(--fuchsia);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 4px solid var(--black);
+        }
+
+        footer p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        footer .symbols {
+            font-size: 2rem;
+            margin-top: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+
+            .collage-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .collage-item:nth-child(4),
+            .collage-item:nth-child(5) {
+                display: none;
+            }
+
+            .percentage-breakdown {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .quiz-nav {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                flex: 1;
+                text-align: center;
+                padding: 12px 10px;
+                font-size: 1rem;
+            }
+
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tip-card:nth-child(n) {
+                transform: none;
+            }
+
+            .tip-card:nth-child(n):hover {
+                transform: translate(-4px, -4px);
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 1.5rem;
+            }
+
+            .answer-btn {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+
+            .result-card {
+                padding: 25px 20px;
+            }
+
+            .gallery-item:nth-child(n) {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .collage-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .collage-item:nth-child(3) {
+                display: none;
+            }
+
+            .hero-tagline {
+                padding: 15px 20px;
+                transform: rotate(-1deg);
+            }
+
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 10px;
+            }
+
+            .photo-gallery .gallery-item:nth-child(5),
+            .photo-gallery .gallery-item:nth-child(6) {
+                display: none;
+            }
+
+            .percentage-item {
+                min-width: 120px;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SECTION 1: HERO / INTRODUCTION ===== -->
+    <section id="hero" class="candy-stripe">
+        <span class="floating-symbols star1">★</span>
+        <span class="floating-symbols flower1">✿</span>
+        <span class="floating-symbols heart1">♡</span>
+        <span class="floating-symbols sparkle1">✦</span>
+        <span class="floating-symbols star2">★</span>
+        <span class="floating-symbols flower2">✿</span>
+
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">Curate & Wear</h1>
+            
+            <div class="hero-tagline wobble">
+                <p class="handwritten">Discover your authentic personal style & wear it with confidence! ✨</p>
+            </div>
+
+            <p style="font-size: 1.3rem; max-width: 600px; margin: 20px auto;">
+                Your style is more than clothes — it's how you express who you are. Let's find the aesthetic that feels authentically <em>you</em>.
+            </p>
+
+            <a href="#quiz" class="cta-button">Start Here ✿</a>
+        </div>
+
+        <div class="collage-strip fade-in">
+            <div class="collage-item">
+                <img src="polished.jpg" alt="Elegant office style">
+                <div class="collage-caption">Polished & Powerful ✦</div>
+            </div>
+            <div class="collage-item">
+                <img src="streetwear.jpg" alt="Street style fashion">
+                <div class="collage-caption" style="background: var(--mint);">Street Vibes ★</div>
+            </div>
+            <div class="collage-item">
+                <img src="whimsical.jpg" alt="Whimsical colorful outfit">
+                <div class="collage-caption" style="background: var(--lavender);">Color Pop! ✿</div>
+            </div>
+            <div class="collage-item">
+                <img src="minimalist.jpg" alt="Modern minimal style">
+                <div class="collage-caption" style="background: var(--hot-pink); color: white;">Clean Lines ♡</div>
+            </div>
+            <div class="collage-item">
+                <img src="casual.jpg" alt="Casual trendy look">
+                <div class="collage-caption">Effortlessly Cool ✦</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 2: QUIZ ===== -->
+    <section id="quiz">
+        <div class="quiz-container">
+            <h2 class="quiz-title fade-in">Get to Know Your Personal Style ✦</h2>
+            <p class="quiz-subtitle fade-in">Answer honestly — there are no right or wrong answers! ✿</p>
+            
+            <div class="quiz-progress fade-in">
+                <div class="quiz-progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div id="quiz-questions">
+
+                <!-- ── SECTION 1: Social Energy & Style ── -->
+
+                <!-- Question 1 -->
+                <div class="question-card active" data-question="1">
+                    <div class="section-label">Section 1 — Social Energy & Style</div>
+                    <div class="question-number">Question 1 of 20 ★</div>
+                    <div class="question-text">When attending a social event, what do you prefer to wear?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="extrovert">A) Something bold and eye-catching that starts conversations</button>
+                        <button class="answer-btn" data-style="introvert">B) Something comfortable and understated that doesn't draw too much attention</button>
+                        <button class="answer-btn" data-style="ambivert">C) Something stylish but balanced — not too loud, not too plain</button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-card" data-question="2">
+                    <div class="section-label">Section 1 — Social Energy & Style</div>
+                    <div class="question-number">Question 2 of 20 ✿</div>
+                    <div class="question-text">After a long day, what kind of outfit makes you feel most recharged?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) A cozy, simple outfit you can relax in alone</button>
+                        <button class="answer-btn" data-style="extrovert">B) A fun, expressive outfit you'd wear out with friends</button>
+                        <button class="answer-btn" data-style="ambivert">C) Something casual but put-together</button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-card" data-question="3">
+                    <div class="section-label">Section 1 — Social Energy & Style</div>
+                    <div class="question-number">Question 3 of 20 ♡</div>
+                    <div class="question-text">How do you feel when someone compliments your outfit in public?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="extrovert">A) You love it — you dressed to be noticed</button>
+                        <button class="answer-btn" data-style="introvert">B) You feel a little shy — you didn't really dress for attention</button>
+                        <button class="answer-btn" data-style="ambivert">C) You appreciate it, but it doesn't define your choice</button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 2: Shopping Habits ── -->
+
+                <!-- Question 4 -->
+                <div class="question-card" data-question="4">
+                    <div class="section-label">Section 2 — Shopping Habits</div>
+                    <div class="question-number">Question 4 of 20 ✦</div>
+                    <div class="question-text">How do you prefer to shop for clothes?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Alone, taking your time to explore at your own pace</button>
+                        <button class="answer-btn" data-style="extrovert">B) With friends, making it a fun social outing</button>
+                        <button class="answer-btn" data-style="ambivert">C) Either works — it depends on your mood</button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-card" data-question="5">
+                    <div class="section-label">Section 2 — Shopping Habits</div>
+                    <div class="question-number">Question 5 of 20 ★</div>
+                    <div class="question-text">When building your wardrobe, you tend to:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Stick to a consistent aesthetic that feels uniquely yours</button>
+                        <button class="answer-btn" data-style="extrovert">B) Experiment with different trends and styles regularly</button>
+                        <button class="answer-btn" data-style="ambivert">C) Have a core style but occasionally try new things</button>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-card" data-question="6">
+                    <div class="section-label">Section 2 — Shopping Habits</div>
+                    <div class="question-number">Question 6 of 20 ✿</div>
+                    <div class="question-text">When you see a bold new trend on social media, you:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="extrovert">A) Try it immediately if it looks fun</button>
+                        <button class="answer-btn" data-style="introvert">B) Observe it first and only adopt it if it truly fits you</button>
+                        <button class="answer-btn" data-style="ambivert">C) Adapt it to suit your existing style</button>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-card" data-question="7">
+                    <div class="section-label">Section 2 — Shopping Habits</div>
+                    <div class="question-number">Question 7 of 20 ♡</div>
+                    <div class="question-text">Where do you get most of your style inspiration?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) From within — your mood, feelings, and personal taste</button>
+                        <button class="answer-btn" data-style="extrovert">B) From social media, friends, and current trends</button>
+                        <button class="answer-btn" data-style="ambivert">C) A mix of both internal preference and external references</button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 3: Color & Expression ── -->
+
+                <!-- Question 8 -->
+                <div class="question-card" data-question="8">
+                    <div class="section-label">Section 3 — Color & Expression</div>
+                    <div class="question-number">Question 8 of 20 ✦</div>
+                    <div class="question-text">What color palette are you most drawn to?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Neutral and muted tones — beige, white, grey, black</button>
+                        <button class="answer-btn" data-style="extrovert">B) Bright and vibrant colors — red, yellow, cobalt blue</button>
+                        <button class="answer-btn" data-style="ambivert">C) A balanced mix — soft pastels or earthy tones</button>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-card" data-question="9">
+                    <div class="section-label">Section 3 — Color & Expression</div>
+                    <div class="question-number">Question 9 of 20 ★</div>
+                    <div class="question-text">Your outfit is:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) A form of personal expression that reflects your inner world</button>
+                        <button class="answer-btn" data-style="extrovert">B) A way to connect with others and fit into social settings</button>
+                        <button class="answer-btn" data-style="ambivert">C) Both — it depends on the occasion</button>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-card" data-question="10">
+                    <div class="section-label">Section 3 — Color & Expression</div>
+                    <div class="question-number">Question 10 of 20 ✿</div>
+                    <div class="question-text">When choosing an outfit, your first priority is:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Comfort and personal meaning</button>
+                        <button class="answer-btn" data-style="extrovert">B) Visual impact and how others perceive it</button>
+                        <button class="answer-btn" data-style="ambivert">C) A balance of comfort and presentation</button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 4: Style Identity ── -->
+
+                <!-- Question 11 -->
+                <div class="question-card" data-question="11">
+                    <div class="section-label">Section 4 — Style Identity</div>
+                    <div class="question-number">Question 11 of 20 ♡</div>
+                    <div class="question-text">Which phrase best describes your style philosophy?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) "I dress for myself, not for others"</button>
+                        <button class="answer-btn" data-style="extrovert">B) "I dress to express and connect"</button>
+                        <button class="answer-btn" data-style="ambivert">C) "I dress to feel confident in any situation"</button>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question-card" data-question="12">
+                    <div class="section-label">Section 4 — Style Identity</div>
+                    <div class="question-number">Question 12 of 20 ✦</div>
+                    <div class="question-text">How consistent is your personal style?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Very consistent — you have a signature look</button>
+                        <button class="answer-btn" data-style="extrovert">B) Constantly evolving — you love switching it up</button>
+                        <button class="answer-btn" data-style="ambivert">C) Moderately consistent with occasional experimentation</button>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question-card" data-question="13">
+                    <div class="section-label">Section 4 — Style Identity</div>
+                    <div class="question-number">Question 13 of 20 ★</div>
+                    <div class="question-text">When you feel confident in your outfit, it's usually because:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) It feels deeply authentic to who you are</button>
+                        <button class="answer-btn" data-style="extrovert">B) You know it looks great and others will notice</button>
+                        <button class="answer-btn" data-style="ambivert">C) It fits the occasion perfectly and feels right</button>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="question-card" data-question="14">
+                    <div class="section-label">Section 4 — Style Identity</div>
+                    <div class="question-number">Question 14 of 20 ✿</div>
+                    <div class="question-text">How do you feel wearing something completely outside your usual style?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Uncomfortable — you prefer staying true to your aesthetic</button>
+                        <button class="answer-btn" data-style="extrovert">B) Excited — you love stepping out of your comfort zone</button>
+                        <button class="answer-btn" data-style="ambivert">C) Curious but cautious — you'd try it in a safe setting</button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 5: Social Media & Trends ── -->
+
+                <!-- Question 15 -->
+                <div class="question-card" data-question="15">
+                    <div class="section-label">Section 5 — Social Media & Trends</div>
+                    <div class="question-number">Question 15 of 20 ♡</div>
+                    <div class="question-text">How much does social media influence your style choices?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Very little — you curate your own taste independently</button>
+                        <button class="answer-btn" data-style="extrovert">B) Quite a lot — you enjoy keeping up with trends</button>
+                        <button class="answer-btn" data-style="ambivert">C) Somewhat — you filter trends through your own preferences</button>
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="question-card" data-question="16">
+                    <div class="section-label">Section 5 — Social Media & Trends</div>
+                    <div class="question-number">Question 16 of 20 ✦</div>
+                    <div class="question-text">When you post an outfit photo online, you care most about:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Whether it truly represents you</button>
+                        <button class="answer-btn" data-style="extrovert">B) How many likes and positive reactions it gets</button>
+                        <button class="answer-btn" data-style="ambivert">C) Whether it's aesthetically pleasing and authentic at the same time</button>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="question-card" data-question="17">
+                    <div class="section-label">Section 5 — Social Media & Trends</div>
+                    <div class="question-number">Question 17 of 20 ★</div>
+                    <div class="question-text">If your favorite style suddenly became unpopular, you would:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Keep wearing it — your style isn't defined by popularity</button>
+                        <button class="answer-btn" data-style="extrovert">B) Start exploring what's trending next</button>
+                        <button class="answer-btn" data-style="ambivert">C) Keep some elements but slowly refresh your look</button>
+                    </div>
+                </div>
+
+                <!-- ── SECTION 6: Occasion & Adaptability ── -->
+
+                <!-- Question 18 -->
+                <div class="question-card" data-question="18">
+                    <div class="section-label">Section 6 — Occasion & Adaptability</div>
+                    <div class="question-number">Question 18 of 20 ✿</div>
+                    <div class="question-text">When dressing for a new environment like a new school or job, you:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Stay true to your personal style regardless of the setting</button>
+                        <button class="answer-btn" data-style="extrovert">B) Adapt your style to fit in and make a good impression</button>
+                        <button class="answer-btn" data-style="ambivert">C) Find a middle ground between your style and the environment's expectations</button>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="question-card" data-question="19">
+                    <div class="section-label">Section 6 — Occasion & Adaptability</div>
+                    <div class="question-number">Question 19 of 20 ♡</div>
+                    <div class="question-text">In a group setting, your style compared to others is usually:</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Distinctly different — you stand apart naturally</button>
+                        <button class="answer-btn" data-style="extrovert">B) Similar or aligned — you enjoy the sense of belonging</button>
+                        <button class="answer-btn" data-style="ambivert">C) Complementary — related but still uniquely yours</button>
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="question-card" data-question="20">
+                    <div class="section-label">Section 6 — Occasion & Adaptability</div>
+                    <div class="question-number">Question 20 of 20 ✦</div>
+                    <div class="question-text">If you had to describe your style in one word, which feels most natural?</div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-style="introvert">A) Intentional</button>
+                        <button class="answer-btn" data-style="extrovert">B) Expressive</button>
+                        <button class="answer-btn" data-style="ambivert">C) Balanced</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results">
+                <div class="result-card">
+                    <div class="handwritten" style="font-size: 1.3rem; margin-bottom: 10px;">Your style personality is...</div>
+                    <h3 class="result-style-name" id="result-style"></h3>
+                    <p class="result-description" id="result-description"></p>
+                    
+                    <div class="percentage-breakdown" id="percentage-breakdown"></div>
+
+                    <div class="result-message">
+                        <p id="result-encouragement"></p>
+                    </div>
+
+                    <button class="cta-button" style="margin-top: 30px;" onclick="restartQuiz()">Take Quiz Again ✦</button>
+                    <p style="margin-top: 20px;">
+                        <a href="#office-couture" style="color: var(--fuchsia);">Explore all styles below ↓</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="quiz-nav" id="quiz-nav">
+                <button class="nav-btn" id="prev-btn" onclick="prevQuestion()" disabled>← Back</button>
+                <button class="nav-btn" id="next-btn" onclick="nextQuestion()" disabled>Next →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3A: OFFICE COUTURE ===== -->
+    <section id="office-couture" class="style-section">
+        <div class="style-header fade-in">
+            <h2 class="style-name">Office Couture</h2>
+            <p class="style-description">
+                Polished, sophisticated, and effortlessly professional. Office Couture is for those who believe that looking put-together is a form of self-respect. Think clean lines, quality fabrics, and timeless pieces that transition seamlessly from boardroom to brunch.
+            </p>
+            <div class="style-relevance">
+                <h4>✦ Why This Style for Gen Z?</h4>
+                <p>In an era of side hustles, early careers, and wanting to be taken seriously, Office Couture empowers young people to show up confidently in any professional space. It's not about being boring — it's about mastering the art of looking competent and chic without trying too hard.</p>
+            </div>
+        </div>
+
+        <div class="photo-gallery fade-in">
+            <div class="gallery-item"><img src="stripes.jpg" alt="Office couture outfit 1"></div>
+            <div class="gallery-item"><img src="minimal.jpg" alt="Office couture outfit 2"></div>
+            <div class="gallery-item"><img src="blue.jpg" alt="Office couture outfit 3"></div>
+            <div class="gallery-item"><img src="brown.jpg" alt="Office couture outfit 4"></div>
+            <div class="gallery-item"><img src="necktie.jpg" alt="Office couture outfit 5"></div>
+            <div class="gallery-item"><img src="vest.jpg" alt="Office couture outfit 6"></div>
+        </div>
+
+        <div class="brands-section fade-in">
+            <h3 class="brands-title">★ Shop the Look ★</h3>
+            <div class="brands-category primary-brands">
+                <h4>🇮🇩 Indonesian Brands (Primary)</h4>
+                <div class="brands-grid">
+                    <a href="https://cottonink.co.id/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">CI</span></div>
+                        <div class="brand-info"><h5>Cotton Ink</h5><p>Modern workwear essentials with a feminine touch</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://ikyk-shop.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">IKYK</span></div>
+                        <div class="brand-info"><h5>IKYK</h5><p>Contemporary sophisticated pieces for the modern woman</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://mondaytosundaystore.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">M-S</span></div>
+                        <div class="brand-info"><h5>Monday to Sunday</h5><p>Versatile basics that work every day of the week</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://shopatvelvet.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">SV</span></div>
+                        <div class="brand-info"><h5>shopatvelvet</h5><p>Elegant silhouettes with attention to quality tailoring</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.morningsol.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">MS</span></div>
+                        <div class="brand-info"><h5>morningsol</h5><p>Minimalist professional wear with clean aesthetics</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+            <div class="brands-category alternative-brands">
+                <h4>🌍 International Alternatives</h4>
+                <div class="brands-grid">
+                    <a href="https://www.cos.com/en-ww/women" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">COS</span></div>
+                        <div class="brand-info"><h5>COS</h5><p>Scandinavian minimalism meets architectural design</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.stories.com/en-ww/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">&</span></div>
+                        <div class="brand-info"><h5>& Other Stories</h5><p>Curated collections with Parisian sophistication</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.theory.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">TH</span></div>
+                        <div class="brand-info"><h5>Theory</h5><p>Premium workwear built on perfect fit and fabric</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.massimodutti.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">MD</span></div>
+                        <div class="brand-info"><h5>Massimo Dutti</h5><p>Timeless European elegance for every occasion</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3B: URBAN WEAR ===== -->
+    <section id="urban-wear" class="style-section">
+        <div class="style-header fade-in">
+            <h2 class="style-name">Urban Wear</h2>
+            <p class="style-description">
+                Streetwise, comfortable, and effortlessly cool. Urban Wear is the language of the city — relaxed silhouettes, practical layers, and sneakers that have seen some life. It's about looking like you didn't try too hard while secretly knowing exactly what you're doing.
+            </p>
+            <div class="style-relevance" style="background: var(--mint);">
+                <h4>✦ Why This Style for Gen Z?</h4>
+                <p>Urban Wear speaks to a generation that values authenticity over perfection. It's the uniform of creatives, skaters, and anyone who refuses to be boxed in. This style honors comfort without sacrificing cool — perfect for students juggling classes, hangouts, and late-night study sessions.</p>
+            </div>
+        </div>
+
+        <div class="photo-gallery fade-in">
+            <div class="gallery-item"><img src="amazing.jpg" alt="Urban wear outfit 1"></div>
+            <div class="gallery-item"><img src="street.jpg" alt="Urban wear outfit 2"></div>
+            <div class="gallery-item"><img src="yo.jpg" alt="Urban wear outfit 3"></div>
+            <div class="gallery-item"><img src="ye.jpg" alt="Urban wear outfit 4"></div>
+            <div class="gallery-item"><img src="yer.jpg" alt="Urban wear outfit 5"></div>
+            <div class="gallery-item"><img src="omg.jpg" alt="Urban wear outfit 6"></div>
+        </div>
+
+        <div class="brands-section fade-in">
+            <h3 class="brands-title">★ Shop the Look ★</h3>
+            <div class="brands-category primary-brands">
+                <h4>🇮🇩 Indonesian Brands (Primary)</h4>
+                <div class="brands-grid">
+                    <a href="https://designbyomo.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">OMO</span></div>
+                        <div class="brand-info"><h5>OMO</h5><p>Indonesia's streetwear giant with global ambitions</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/public.culture/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">PC</span></div>
+                        <div class="brand-info"><h5>Public Culture</h5><p>Contemporary streetwear with artistic collaborations</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.dominatebrigade.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">DM</span></div>
+                        <div class="brand-info"><h5>Dominate</h5><p>Bold graphics and statement pieces for the streets</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/elhaus/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">EH</span></div>
+                        <div class="brand-info"><h5>Elhaus</h5><p>Workwear-inspired pieces with Indonesian craftsmanship</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/potmeetspop/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">PMP</span></div>
+                        <div class="brand-info"><h5>Pot Meets Pop</h5><p>Underground culture meets wearable street style</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+            <div class="brands-category alternative-brands">
+                <h4>🌍 International Alternatives</h4>
+                <div class="brands-grid">
+                    <a href="https://www.carhartt-wip.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">CW</span></div>
+                        <div class="brand-info"><h5>Carhartt WIP</h5><p>Workwear heritage reimagined for street culture</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://dailypaperclothing.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">DP</span></div>
+                        <div class="brand-info"><h5>Daily Paper</h5><p>Amsterdam streetwear with an African soul — bold graphics, premium cuts</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.vans.com/en-us" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">VN</span></div>
+                        <div class="brand-info"><h5>Vans</h5><p>Skate culture icons with timeless silhouettes</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.dickies.com/en-us" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">DK</span></div>
+                        <div class="brand-info"><h5>Dickies</h5><p>Durable workwear that became a street essential</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3C: WHIMSICAL ===== -->
+    <section id="whimsical" class="style-section">
+        <div class="style-header fade-in">
+            <h2 class="style-name">Whimsical</h2>
+            <p class="style-description">
+                Playful, creative, and unapologetically joyful. Whimsical style is for those who see fashion as self-expression art. Think bold colors, unexpected combinations, vintage finds, and pieces that make people smile. Rules? What rules?
+            </p>
+            <div class="style-relevance" style="background: var(--lavender);">
+                <h4>✦ Why This Style for Gen Z?</h4>
+                <p>In a world of algorithms and curated feeds, Whimsical style is a rebellion through joy. It celebrates individuality, creativity, and the courage to stand out. For young people tired of fitting into boxes, this style says "I contain multitudes."</p>
+            </div>
+        </div>
+
+        <div class="photo-gallery fade-in">
+            <div class="gallery-item"><img src="yep.jpg" alt="Whimsical outfit 1"></div>
+            <div class="gallery-item"><img src="yup.jpg" alt="Whimsical outfit 2"></div>
+            <div class="gallery-item"><img src="711.jpg" alt="Whimsical outfit 3"></div>
+            <div class="gallery-item"><img src="yes.jpg" alt="Whimsical outfit 4"></div>
+            <div class="gallery-item"><img src="star.jpg" alt="Whimsical outfit 5"></div>
+            <div class="gallery-item"><img src="pink.jpg" alt="Whimsical outfit 6"></div>
+        </div>
+
+        <div class="brands-section fade-in">
+            <h3 class="brands-title">★ Shop the Look ★</h3>
+            <div class="brands-category primary-brands">
+                <h4>🇮🇩 Indonesian Brands (Primary)</h4>
+                <div class="brands-grid">
+                    <a href="https://iamstarry.net/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">SY</span></div>
+                        <div class="brand-info"><h5>Starry</h5><p>Whimsical, live your fairytale dream</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://playwithpattero.id/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">PWP</span></div>
+                        <div class="brand-info"><h5>Play with Pattero</h5><p>Unique! pop off color! and eccentric!!</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/gimmethatclub/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">GMC</span></div>
+                        <div class="brand-info"><h5>Gimmethatclub</h5><p>Playful cuts and cheerful prints for everyday joy</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/sunkissed_afterhours/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">SAS</span></div>
+                        <div class="brand-info"><h5>Sunkissed After Hours</h5><p>Creative fashion with artistic and expressive designs</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://drunkdadinthelobby.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">DD</span></div>
+                        <div class="brand-info"><h5>Drunkdad</h5><p>Eclectic, fun designs that celebrate individuality</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+            <div class="brands-category alternative-brands">
+                <h4>🌍 International Alternatives</h4>
+                <div class="brands-grid">
+                    <a href="https://us.stinegoya.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">SG</span></div>
+                        <div class="brand-info"><h5>Stine Goya</h5><p>Drowns every silhouette in bold prints and unapologetic colour</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://damsonmadder.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">DM</span></div>
+                        <div class="brand-info"><h5>Damson Madder</h5><p>Ruffles, bows, bold prints, and romantic pieces!!</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://www.tylermcgillivary.com/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">TMY</span></div>
+                        <div class="brand-info"><h5>Tyler McGillivary</h5><p>Bold prints from cartoons, folklore, and botanicals — getting dressed as art</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                    <a href="https://romualda.es/" target="_blank" class="brand-card">
+                        <div class="brand-logo"><span class="brand-logo-text">RM</span></div>
+                        <div class="brand-info"><h5>Romualda</h5><p>Every garment hand-painted like a living canvas</p><span class="visit-link">Visit →</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4: TIPS & TRICKS ===== -->
+    <section id="tips" class="candy-stripe">
+        <h2 class="tips-title fade-in">Tips & Tricks ✿</h2>
+        
+        <div class="tips-grid">
+            <div class="tip-card fade-in">
+                <div class="tip-number">01</div>
+                <h3 class="tip-title">Boost Your Confidence</h3>
+                <p class="tip-content">Confidence isn't about wearing the "right" thing — it's about owning whatever you put on. Start with one piece you absolutely love and build around it. When you feel good, you look good. Stand tall, keep your shoulders back, and remember: the most stylish thing you can wear is self-assurance.</p>
+            </div>
+            <div class="tip-card fade-in">
+                <div class="tip-number">02</div>
+                <h3 class="tip-title">Find Your Personal Style</h3>
+                <p class="tip-content">Create a mood board (Pinterest is your friend!) of outfits that catch your eye. Look for patterns — do you gravitate toward certain colors, silhouettes, or vibes? Your style is already inside you; you just need to notice it. Try on different aesthetics until something clicks and feels like home.</p>
+            </div>
+            <div class="tip-card fade-in">
+                <div class="tip-number">03</div>
+                <h3 class="tip-title">Experiment Without Fear</h3>
+                <p class="tip-content">Fashion is supposed to be fun! Give yourself permission to try new things — that's how you discover what works. Thrift stores are perfect for low-stakes experimentation. Mix unexpected pieces, try a new color, or borrow from a friend. Worst case? You learn something. Best case? You find your new favorite look.</p>
+            </div>
+            <div class="tip-card fade-in">
+                <div class="tip-number">04</div>
+                <h3 class="tip-title">Stop Caring What Others Think</h3>
+                <p class="tip-content">Here's a secret: most people are too worried about themselves to judge your outfit. Dress for yourself, not for approval. If someone has opinions about your style, that says more about them than you. The people who matter will appreciate you for expressing yourself authentically. Your style, your rules.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Authenticity through experimenting</p>
+        <div class="symbols">✿ ★ ♡ ✦ ✿</div>
+        <p style="font-size: 1rem; margin-top: 15px;">Curate & Wear © 2026</p>
+    </footer>
+
+    <script>
+        // ── Quiz Logic ──
+        let currentQuestion = 1;
+        const totalQuestions = 20;
+        let answers = { introvert: 0, extrovert: 0, ambivert: 0 };
+
+        const styleResults = {
+            introvert: {
+                name: "Office Couture — Intentional & Authentic",
+                description: "Your fashion is deeply personal, consistent, and self-directed. You dress to reflect your inner world rather than external expectations. Your wardrobe is curated, considered, and completely yours.",
+                encouragement: "Your quiet confidence and intentional dressing is a superpower. Never let trends dull your signature ✨"
+            },
+            extrovert: {
+                name: "Urban Wear — Bold & Expressive",
+                description: "Your fashion is vibrant, social, and trend-aware. You use style as a tool for connection and self-presentation. Getting dressed is an event, and you show up fully every single time.",
+                encouragement: "Your fearless energy makes every room brighter. Keep dressing like the main character you are! 🔥"
+            },
+            ambivert: {
+                name: "Whimsical — Balanced & Adaptable",
+                description: "Your fashion is flexible and versatile. You have a strong core aesthetic but stay open to the mood, occasion, and context. You move effortlessly between understated and expressive.",
+                encouragement: "Your adaptability is your greatest style gift. You can pull off anything — and you know it 🌈"
+            }
+        };
+
+        // Answer button click handler
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('next-btn').disabled = false;
+            });
+        });
+
+        function updateProgress() {
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function showQuestion(num) {
+            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+            document.querySelector(`[data-question="${num}"]`).classList.add('active');
+            document.getElementById('prev-btn').disabled = num === 1;
+            const currentCard = document.querySelector(`[data-question="${num}"]`);
+            const hasSelected = currentCard.querySelector('.answer-btn.selected');
+            document.getElementById('next-btn').disabled = !hasSelected;
+            document.getElementById('next-btn').textContent = num === totalQuestions ? 'See Results →' : 'Next →';
+            updateProgress();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function nextQuestion() {
+            const currentCard = document.querySelector(`[data-question="${currentQuestion}"]`);
+            const selectedBtn = currentCard.querySelector('.answer-btn.selected');
+            if (selectedBtn) {
+                answers[selectedBtn.dataset.style]++;
+            }
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-questions').style.display = 'none';
+            document.getElementById('quiz-nav').style.display = 'none';
+
+            const total = answers.introvert + answers.extrovert + answers.ambivert;
+            const percentages = {
+                introvert: Math.round((answers.introvert / total) * 100),
+                extrovert: Math.round((answers.extrovert / total) * 100),
+                ambivert: Math.round((answers.ambivert / total) * 100)
+            };
+
+            let dominant = 'introvert';
+            if (answers.extrovert > answers[dominant]) dominant = 'extrovert';
+            if (answers.ambivert > answers[dominant]) dominant = 'ambivert';
+
+            const result = styleResults[dominant];
+            document.getElementById('result-style').textContent = result.name;
+            document.getElementById('result-description').textContent = result.description;
+            document.getElementById('result-encouragement').textContent = result.encouragement;
+
+            document.getElementById('percentage-breakdown').innerHTML = `
+                <div class="percentage-item ${dominant === 'introvert' ? 'dominant' : ''}">
+                    <div class="percentage-label">office couture</div>
+                    <div class="percentage-value">${percentages.introvert}%</div>
+                </div>
+                <div class="percentage-item ${dominant === 'extrovert' ? 'dominant' : ''}">
+                    <div class="percentage-label">Urban Wear</div>
+                    <div class="percentage-value">${percentages.extrovert}%</div>
+                </div>
+                <div class="percentage-item ${dominant === 'ambivert' ? 'dominant' : ''}">
+                    <div class="percentage-label">Whimsical</div>
+                    <div class="percentage-value">${percentages.ambivert}%</div>
+                </div>
+            `;
+
+            document.getElementById('quiz-results').classList.add('active');
+            document.getElementById('progress-bar').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            answers = { introvert: 0, extrovert: 0, ambivert: 0 };
+            currentQuestion = 1;
+            document.querySelectorAll('.answer-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('quiz-questions').style.display = 'block';
+            document.getElementById('quiz-nav').style.display = 'flex';
+            document.getElementById('quiz-results').classList.remove('active');
+            showQuestion(1);
+        }
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
